@@ -15,7 +15,7 @@ const PULL = 60, DRAG = 3, REACH = 44, PUSH = 340
 const SNAP = 150, GIVE = 9
 /* the portrait leads: the badge drops this long after it starts to develop, the statement starts this long after,
    then lands a word at a time, each this long after the one before (ms) */
-const DROP = 900, WAIT = 500, BEAT = 30
+const DROP = 450, WAIT = 250, BEAT = 15
 /* the build plays only where there is room and a mouse */
 const roomy = () => window.matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)').matches
 
@@ -171,8 +171,8 @@ function useLanding(stage: RefObject<HTMLElement | null>, fig: RefObject<HTMLDiv
     // the whole portrait as blocks, each letting go at its own moment
     const mosaic = () => {
       const now = performance.now()
-      for (let k = 0; k < heat.length; k++) if (fill[k]) { heat[k] = 1; until[k] = now + 250 + Math.random() * 550 }
-      free = now + 1200
+      for (let k = 0; k < heat.length; k++) if (fill[k]) { heat[k] = 1; until[k] = now + 125 + Math.random() * 275 }
+      free = now + 600
       wake()
     }
     const hang = () => { drop(); el.dataset.badge = 'in' }
@@ -185,7 +185,7 @@ function useLanding(stage: RefObject<HTMLElement | null>, fig: RefObject<HTMLDiv
       onOpen()
       onArm('paced')
       sample()
-      free = performance.now() + 1700
+      free = performance.now() + 850
       later(hang, DROP)
     }
 
@@ -256,7 +256,7 @@ export function Intro() {
   const nth = () => ({ '--i': i++ }) as CSSProperties
   // a live word plays just after it has landed; switched on by the build, it plays at once
   const live = go && arm !== null
-  const landed = () => (arm === 'quick' ? 0 : WAIT + i * BEAT + 650)
+  const landed = () => (arm === 'quick' ? 0 : WAIT + i * BEAT + 325)
   const words = (text: string) => text.split(' ').map((word) => {
     const style = nth()
     return <Fragment key={i}><span className="w" style={style}>{word}</span>{' '}</Fragment>

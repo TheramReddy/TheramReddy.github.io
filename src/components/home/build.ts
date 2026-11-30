@@ -15,14 +15,14 @@
 type Hooks = { type(): void; art(): void; chips(): void; badge(): void }
 
 /* the statement is typed a word every BEAT; after the rewritten phrase it holds for HOLD (ms) */
-const BEAT = 26, HOLD = 700
+const BEAT = 13, HOLD = 350
 /* a card's outline takes this long to draw; the stylesheet's clip-path transition is the same length and curve */
-const DRAW = 500, EASE = 'cubic-bezier(.4, 0, .2, 1)'
+const DRAW = 250, EASE = 'cubic-bezier(.4, 0, .2, 1)'
 /* how far off the wireframe places the portrait before the owner straightens it; the stylesheet has the same 12px */
 const OFF = 12
 
 /* when each pass happens, in ms from the start */
-const T = { note: 350, frameB: 400, bars: 950, type: 1300, frameA: 1450, img: 2000, fill: 2150, art: 2450, chips: 3150, fix: 3550, badge: 4150, end: 4800 }
+const T = { note: 175, frameB: 200, bars: 475, type: 650, frameA: 725, img: 1000, fill: 1075, art: 1225, chips: 1575, fix: 1775, badge: 2075, end: 2400 }
 
 const CREW = ['research', 'wireframe', 'copy', 'visual', 'dasavanth'] as const
 const ARROW = '<svg viewBox="0 0 14 18" aria-hidden="true"><path d="M1 1v14l4-4 3 6 2-1-3-6h6z"/></svg>'
@@ -66,28 +66,28 @@ export function build(root: HTMLElement, hooks: Hooks): () => void {
     moves.push(el.animate([{ ...frames[0], offset: 0 }, ...frames], { duration: T.end, fill: 'both' }))
   }
 
-  move(research, [[0, text.r - 140, out.top], [T.note, text.r - 60, text.t + 44], [900, text.r - 60, text.t + 44], [1350, out.right, text.t + 80]])
+  move(research, [[0, text.r - 140, out.top], [T.note, text.r - 60, text.t + 44], [450, text.r - 60, text.t + 44], [675, out.right, text.t + 80]])
   move(wireframe, [
-    [200, text.l - 80, out.top], [T.frameB, text.l, text.t], [T.frameB + DRAW, text.r, text.b], [T.bars + 200, text.cx, text.cy],
-    [T.frameA, me.l, me.t], [T.frameA + DRAW, me.r, me.b], [T.img + 50, fig.cx, fig.cy], [2250, fig.cx, fig.cy], [2700, out.left, me.b + 20],
+    [100, text.l - 80, out.top], [T.frameB, text.l, text.t], [T.frameB + DRAW, text.r, text.b], [T.bars + 100, text.cx, text.cy],
+    [T.frameA, me.l, me.t], [T.frameA + DRAW, me.r, me.b], [T.img + 25, fig.cx, fig.cy], [1125, fig.cx, fig.cy], [1350, out.left, me.b + 20],
   ])
   // copy follows its own typing: the end of each word as it lands, and back and forth over the phrase it rewrites
   const draft = spots[plain], last = T.type + typed(words.length - 1)
   move(copy, [
-    [1000, text.cx, out.bottom], [T.type, spots[0].l, spots[0].b],
-    ...spots.slice(0, plain).map((s, n): Pt => [T.type + typed(n) + 60, s.r, s.b]),
-    [T.type + typed(plain) + 280, draft.r, draft.b], [T.type + typed(plain) + 480, draft.r, draft.b], [T.type + typed(plain) + 660, draft.l + 8, draft.b],
-    ...spots.slice(plain).map((s, n): Pt => [T.type + typed(plain + n) + (n ? 60 : HOLD + 60), s.r, s.b]),
-    [last + 500, text.r + 60, out.bottom],
+    [500, text.cx, out.bottom], [T.type, spots[0].l, spots[0].b],
+    ...spots.slice(0, plain).map((s, n): Pt => [T.type + typed(n) + 30, s.r, s.b]),
+    [T.type + typed(plain) + 140, draft.r, draft.b], [T.type + typed(plain) + 240, draft.r, draft.b], [T.type + typed(plain) + 330, draft.l + 8, draft.b],
+    ...spots.slice(plain).map((s, n): Pt => [T.type + typed(plain + n) + (n ? 30 : HOLD + 30), s.r, s.b]),
+    [last + 250, text.r + 60, out.bottom],
   ], 'linear')
   move(visual, [
-    [2100, out.right, me.t + 100], [T.art, fig.cx + 30, fig.cy], [2900, fig.cx + 30, fig.cy],
-    [T.chips, flap.cx, flap.cy + 6], [3450, prompt.cx, prompt.cy + 6], [3650, prompt.cx, prompt.cy + 6], [4050, out.right, text.b - 60],
+    [1050, out.right, me.t + 100], [T.art, fig.cx + 30, fig.cy], [1450, fig.cx + 30, fig.cy],
+    [T.chips, flap.cx, flap.cy + 6], [1725, prompt.cx, prompt.cy + 6], [1825, prompt.cx, prompt.cy + 6], [2025, out.right, text.b - 60],
   ])
   const hold = fig.t + fig.h * 0.2, neck = fig.t + fig.h * 0.72
   move(owner, [
-    [3050, me.l + 40, out.bottom], [3500, fig.cx - 40, hold], [T.fix, fig.cx - 40, hold], [T.fix + 350, fig.cx - 40 + OFF, hold],
-    [T.badge, fig.cx + OFF + 26, neck], [4350, fig.cx + OFF + 26, neck], [T.end, out.left, me.b],
+    [1525, me.l + 40, out.bottom], [1750, fig.cx - 40, hold], [T.fix, fig.cx - 40, hold], [T.fix + 175, fig.cx - 40 + OFF, hold],
+    [T.badge, fig.cx + OFF + 26, neck], [2175, fig.cx + OFF + 26, neck], [T.end, out.left, me.b],
   ])
 
   // ---- the passes, in order: each shows on the page by adding its word to data-build
@@ -104,7 +104,7 @@ export function build(root: HTMLElement, hooks: Hooks): () => void {
     [T.chips, () => { show('chips'); hooks.chips() }],
     [T.fix, () => show('fix')],
     [T.badge, hooks.badge],
-    [T.end - 400, () => layer.classList.add('is-off')],
+    [T.end - 200, () => layer.classList.add('is-off')],
     [T.end, () => finish(false)],
   ]
   let next = 0
