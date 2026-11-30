@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
-    <!-- the theme is set before the first paint: light, unless the visitor chose dark on an earlier visit -->
+    <meta name="theme-color" content="#0c0c0b" />
+    <!-- the theme is set before the first paint: dark, unless the visitor chose light on an earlier visit -->
     <script>
       try {
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark'
-          document.querySelector('meta[name="theme-color"]').content = '#0c0c0b'
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff'
         }
       } catch (e) {}
     </script>

@@ -2,8 +2,8 @@
    The light theme, and the turn from one theme to the other.
    The dark theme is the page as it is written everywhere else: its colours are the tokens in home.css. Here every
    one of them gets its light value, the same idea turned over: a white ground, cards a step down from it, near-black
-   type, no colour. <html data-theme> says which one is on (index.html sets it before the first paint; light unless
-   the visitor chose dark), and lib/theme.ts changes it.
+   type, no colour. <html data-theme> says which one is on (index.html sets it before the first paint; dark unless
+   the visitor chose light), and lib/theme.ts changes it.
    ========================================================================== */
 html { background: var(--d-bg); color-scheme: var(--scheme); }
 

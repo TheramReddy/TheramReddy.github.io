@@ -13,8 +13,8 @@ const TURN = 750, FADE = 500
 const subs = new Set<() => void>()
 const subscribe = (fn: () => void) => { subs.add(fn); return () => { subs.delete(fn) } }
 
-/** The theme that is on. index.html sets it on <html> before the first paint: light unless the visitor chose dark. */
-export const getTheme = (): Theme => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
+/** The theme that is on. index.html sets it on <html> before the first paint: dark unless the visitor chose light. */
+export const getTheme = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
 function apply(next: Theme) {
   document.documentElement.dataset.theme = next
@@ -65,4 +65,4 @@ export function setTheme(next: Theme, from?: { x: number; y: number }) {
 }
 
 /** The theme that is on, kept current. */
-export const useTheme = () => useSyncExternalStore(subscribe, getTheme, (): Theme => 'light')
+export const useTheme = () => useSyncExternalStore(subscribe, getTheme, (): Theme => 'dark')
