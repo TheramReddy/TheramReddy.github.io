@@ -88,12 +88,6 @@
 .diagram p { margin: 8px 0 0; font-size: 1rem; line-height: 1.55; letter-spacing: 0; color: var(--muted); }
 .diagram svg { display: block; width: 100%; height: auto; color: var(--fg); overflow: visible; }
 /* DSO problem art: isometric ink still-lifes in the hand of the brand drawings */
-.d-box { fill: var(--bg); stroke: currentColor; stroke-width: 1.3; }
-.d-line { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
-.d-dash { stroke-dasharray: 5 6; }
-.d-label { font: 500 22px var(--font-text); fill: currentColor; }
-.d-em { font-weight: 600; }
-.d-small { font: 17px var(--font-text); fill: var(--muted); }
 .in-action-title { font: 400 1.875rem/1.2 var(--f-px); letter-spacing: -.03em; }
 .action-info { position: relative; -webkit-tap-highlight-color: transparent; display: inline-flex; vertical-align: middle; margin-left: 8px; padding: 0; border: 0; background: none; color: var(--muted); opacity: .45; cursor: help; transition: opacity .15s; }
 .action-info:hover, .action-info:focus-visible, .action-info[data-state="delayed-open"], .action-info[data-state="instant-open"] { opacity: .9; }
@@ -162,20 +156,16 @@
 .chapter-art { min-width: 0; display: grid; align-content: center; }
 .chapter-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chapter-art img { display: block; width: 100%; height: auto; }
-.chapter-art .d-label { font-size: 1.5rem; }
-.chapter-art .d-small { font-size: 1.25rem; }
 
-.chapter-art .d-dim { font: 11px var(--font-text); fill: var(--muted); }
-.chapter-copy :is(h3, h4), .story-principles li { font: 400 1.875rem/1.2 var(--f-px); letter-spacing: -.03em; }
+.chapter-copy :is(h3, h4) { font: 400 1.875rem/1.2 var(--f-px); letter-spacing: -.03em; }
 .chapter-text { margin-top: 16px; }
 .chapter-text p, .story-intro { max-width: 52ch; font-size: 1.0625rem; line-height: 1.65; letter-spacing: 0; color: var(--muted); }
 .chapter-text p { margin: 16px 0 0; }
 .chapter-text p:first-child { margin-top: 0; }
 .chapter-text .chapter-decision { color: var(--fg); }
 
-/* story intro and principles, set in the same voice as the chapters */
+/* story intro, set in the same voice as the chapters */
 .story-intro { margin: 0 0 24px; text-wrap: pretty; }
-.story-principles { list-style: none; margin: 0 0 40px; padding: 0; display: grid; gap: 2px; text-wrap: balance; }
 
 /* full-width art above the text, text in two columns */
 .chapter.wide { grid-template-columns: 1fr; gap: 32px; align-items: start; }
@@ -195,7 +185,6 @@
   .board { overflow-x: auto; }
   .board img { min-width: 860px; }
 
-  .story-principles li { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chapter-art, .chapter-copy { transition: none; }
@@ -215,22 +204,6 @@
 .tip-bubble { box-sizing: border-box; width: 17.5rem; max-width: calc(100vw - 32px); padding: 12px 16px; border-radius: 10px; text-align: left; text-wrap: pretty; font-size: 0.8125rem; line-height: 1.45; letter-spacing: 0; }
 .action-info::after { content: ""; position: absolute; inset: -10px; }
 
-/* the crew strip that opens the Telemetric case study */
-.sheet .info-crew { margin-bottom: 56px; }
-
-/* the closing beat of the Telemetric case study: the mascot, big and alive */
-.story-soon { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 96px 0 64px; text-align: center; }
-.story-soon p { margin: 10px 0 0; font-size: 1.75rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.2; color: var(--muted); }
-.story-soon em { font-style: normal; color: inherit; }
-.story-soon-mark { animation: soon-float 3.2s ease-in-out infinite; }
-.story-soon-mark .boss-eye { transform-box: fill-box; transform-origin: center; animation: soon-blink 5s infinite; }
-.story-soon-mark .boss-pupil { animation: soon-look 6s ease-in-out infinite; }
-.story-soon-shadow { width: 100px; height: 8px; border-radius: 50%; background: rgba(51,51,51,.14); animation: soon-shadow 3.2s ease-in-out infinite; }
-@keyframes soon-float { 50% { transform: translateY(-10px); } }
-@keyframes soon-shadow { 50% { transform: scaleX(.8); opacity: .6; } }
-@keyframes soon-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-@keyframes soon-look { 0%, 12%, 100% { transform: translateX(0); } 20%, 40% { transform: translateX(-.5px); } 55%, 75% { transform: translateX(.5px); } }
-@media (prefers-reduced-motion: reduce) { .story-soon-mark, .story-soon-mark .boss-eye, .story-soon-mark .boss-pupil, .story-soon-shadow { animation: none; } }
 .shots { position: relative; margin-top: 72px; }
 .shots-grid { list-style: none; margin: 32px 0 0; padding: 0; columns: 2; column-gap: 12px; }
 .shots-grid li { break-inside: avoid; margin-bottom: 12px; }

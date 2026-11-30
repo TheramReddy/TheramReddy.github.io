@@ -69,7 +69,7 @@ export function Work() {
                   <p className="tile-keys">
                     {p.link ? <a className="key is-tall is-lit" href={p.link.href} target="_blank" rel="noopener noreferrer"><Globe size={15} strokeWidth={1.7} aria-hidden="true" />Public page<span className="sr-only"> (opens in a new tab)</span></a>
                       : p.figma ? <a className="key is-tall is-lit" href={p.figma} target="_blank" rel="noopener noreferrer"><img src="/tools/figma.svg" alt="" width={15} height={15} draggable={false} />Figma file<span className="sr-only"> (opens in a new tab)</span></a>
-                      : <span className="key is-tall is-off">Coming soon</span>}
+                      : p.soon ? <span className="key is-tall is-off">Coming soon</span> : null}
                   </p>
                   {p.link ? <p className="tile-note">{p.link.note}</p>
                     : p.figma ? <p className="tile-note">The full library, open in Figma</p>
@@ -79,7 +79,7 @@ export function Work() {
                 </div>
                 {featured ? <CardWell p={p} />
                   : p.slug === 'scobin-design-system' ? <Timeline from={[2024, 0]} to={[2025, 1]} />
-                  : <PixelField letter="T" note="coming soon" />}
+                  : <PixelField letter="T" note={p.soon ? 'coming soon' : 'case study'} />}
               </li>
             )
           })}

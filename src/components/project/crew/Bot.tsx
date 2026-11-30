@@ -80,28 +80,3 @@ export function Bot({ act, dir = 'r', look, size = 37.2 }: { act: Act; dir?: Dir
     </svg>
   )
 }
-
-type Px = [string, number, number, number, number]
-const BOSS_BODY: Px[] = [
-  ['#9f9f9f', 4, 0, 2, 1], ['#6c6c6c', 4, 1, 2, 1], ['#6c6c6c', 2, 2, 6, 1], ['#6c6c6c', 1, 3, 8, 1], ['#6c6c6c', 0, 4, 10, 4],
-  ['#535353', 0, 8, 10, 1], ['#535353', 1, 9, 8, 1], ['#535353', 2, 10, 2, 1], ['#535353', 6, 10, 2, 1],
-  ['#9f9f9f', 2, 2, 2, 1], ['#9f9f9f', 1, 3, 1, 1],
-]
-const BOSS_EYE: Px[] = [['#ffffff', 3, 4, 4, 1], ['#ffffff', 2, 5, 6, 2], ['#ffffff', 3, 7, 4, 1]]
-const BOSS_PUPIL: Px[] = [['#1e1e1e', 4, 5, 2, 2], ['#ffffff', 4.25, 5.25, 0.5, 0.5]]
-const BOSS_CHEEKS: Px[] = [['#bdbdbd', 1, 7, 1, 1], ['#bdbdbd', 8, 7, 1, 1]]
-const px = ([fill, x, y, w, h]: Px, i: number) => <rect key={i} fill={fill} x={x} y={y} width={w} height={h} />
-
-/** The blue one-eyed boss who hands out the work. The eye and pupil are grouped so CSS can blink and look around. */
-export function BossBot({ width = 43.18, className }: { width?: number; className?: string }) {
-  return (
-    <svg className={className} width={width} height={(width * 11) / 10} viewBox="0 0 10 11" shapeRendering="crispEdges" aria-hidden="true" style={{ display: 'block', flexShrink: 0 }}>
-      {BOSS_BODY.map(px)}
-      <g className="boss-eye">
-        {BOSS_EYE.map(px)}
-        <g className="boss-pupil">{BOSS_PUPIL.map(px)}</g>
-      </g>
-      {BOSS_CHEEKS.map(px)}
-    </svg>
-  )
-}

@@ -1,0 +1,175 @@
+/* ---------- Telemetric case study ----------
+   The 14 illustrations (TelemetricArt.tsx) are inline SVG drawn from the Figma tiles. Every colour in them is one of the
+   --tl-* tokens below: the dark values are the tiles named "01 …" to "14 …", the light values the ones ending "/ Light".
+   The site's theme switch (<html data-theme>) picks the set, so one component serves both. */
+.tl-art {
+  --tl-line-2: rgb(255 255 255 / 0.14);
+  --tl-ink: rgb(255 255 255 / 0.95);
+  --tl-ink-soft: rgb(255 255 255 / 0.9);
+  --tl-card: #0f1011;
+  --tl-c1: rgb(255 255 255 / 0.14);
+  --tl-ink-4: rgb(255 255 255 / 0.45);
+  --tl-green: #3ecf8e;
+  --tl-card-top: #151617;
+  --tl-card-foot: #0d0e0f;
+  --tl-line: rgb(255 255 255 / 0.08);
+  --tl-ink-2: rgb(255 255 255 / 0.72);
+  --tl-c2: rgb(255 255 255 / 0.5);
+  --tl-c3: rgb(255 255 255 / 0.16);
+  --tl-c4: rgb(255 255 255 / 0.14);
+  --tl-line-3: rgb(255 255 255 / 0.2);
+  --tl-c5: rgb(255 255 255 / 0.1);
+  --tl-c6: rgb(255 255 255 / 0.7);
+  --tl-c7: rgb(255 255 255 / 0.6);
+  --tl-c8: rgb(255 255 255 / 0.4);
+  --tl-c9: rgb(255 255 255 / 0.5);
+  --tl-c10: rgb(255 255 255 / 0.3);
+  --tl-well: #08090a;
+  --tl-c11: rgb(255 255 255 / 0.8);
+  --tl-ink-3: rgb(255 255 255 / 0.6);
+  --tl-c12: rgb(255 255 255 / 0.12);
+  --tl-c13: rgb(255 255 255 / 0.1);
+  --tl-c14: rgb(255 255 255 / 0.85);
+  --tl-c15: rgb(255 255 255 / 0.8);
+  --tl-c16: rgb(255 255 255 / 0.08);
+  --tl-c17: rgb(255 255 255 / 0.04);
+  --tl-ink-solid: #f7f8f8;
+  --tl-c18: rgb(255 255 255 / 0.4);
+  --tl-c19: rgb(255 255 255 / 0.18);
+  --tl-c20: rgb(255 255 255 / 0.24);
+  --tl-ground: #08090a;
+  --tl-c21: rgb(255 255 255 / 0.1);
+  --tl-c22: rgb(255 255 255 / 0.55);
+  --tl-c23: rgb(255 255 255 / 0.16);
+  --tl-c24: rgb(255 255 255 / 0.6);
+  --tl-c25: rgb(255 255 255 / 0.9);
+  --tl-c26: rgb(255 255 255 / 0.03);
+  --tl-ink-full: #ffffff;
+  --tl-ink-5: rgb(255 255 255 / 0.34);
+  --tl-c27: rgb(255 255 255 / 0.45);
+  --tl-c28: rgb(255 255 255 / 0.25);
+  --tl-c29: rgb(255 255 255 / 0.06);
+  --tl-c30: rgb(255 255 255 / 0.06);
+  --tl-c31: rgb(255 255 255 / 0.4);
+  --tl-c32: rgb(255 255 255 / 0.7);
+  --tl-c33: rgb(255 255 255 / 0.17);
+  --tl-c34: rgb(255 255 255 / 0.35);
+  --tl-card-up: #1a1b1d;
+  --tl-c35: rgb(255 255 255 / 0.2);
+  --tl-green-deep: #3ecf8e;
+  --tl-c36: rgb(255 255 255 / 0.07);
+  --tl-c37: rgb(255 255 255 / 0.05);
+  --tl-c38: rgb(255 255 255 / 0.8);
+  /* a part drawn in one theme only reads these: `initial` lets its own value through, an empty value drops it */
+  --tl-dk: initial;
+  --tl-lt: ;
+  display: block; width: 100%; height: auto;
+}
+:root[data-theme="light"] .tl-art {
+  --tl-line-2: rgb(27 27 27 / 0.161);
+  --tl-ink: #1b1b1b;
+  --tl-ink-soft: #1b1b1b;
+  --tl-card: #ffffff;
+  --tl-c1: rgb(27 27 27 / 0.14);
+  --tl-ink-4: #8e9196;
+  --tl-green: #27a567;
+  --tl-card-top: #ffffff;
+  --tl-card-foot: #ffffff;
+  --tl-line: rgb(27 27 27 / 0.092);
+  --tl-ink-2: #55585d;
+  --tl-c2: #8e9196;
+  --tl-c3: rgb(27 27 27 / 0.184);
+  --tl-c4: rgb(27 27 27 / 0.1);
+  --tl-line-3: rgb(27 27 27 / 0.23);
+  --tl-c5: rgb(27 27 27 / 0.115);
+  --tl-c6: rgb(27 27 27 / 0.78);
+  --tl-c7: rgb(27 27 27 / 0.68);
+  --tl-c8: #8e9196;
+  --tl-c9: rgb(27 27 27 / 0.5);
+  --tl-c10: rgb(27 27 27 / 0.345);
+  --tl-well: #ffffff;
+  --tl-c11: rgb(27 27 27 / 0.88);
+  --tl-ink-3: #6f7277;
+  --tl-c12: rgb(27 27 27 / 0.138);
+  --tl-c13: rgb(27 27 27 / 0.1);
+  --tl-c14: #55585d;
+  --tl-c15: #55585d;
+  --tl-c16: rgb(27 27 27 / 0.072);
+  --tl-c17: rgb(27 27 27 / 0.036);
+  --tl-ink-solid: #1b1b1b;
+  --tl-c18: rgb(27 27 27 / 0.46);
+  --tl-c19: rgb(27 27 27 / 0.207);
+  --tl-c20: rgb(27 27 27 / 0.276);
+  --tl-ground: #f5f5f5;
+  --tl-c21: rgb(27 27 27 / 0.09);
+  --tl-c22: rgb(27 27 27 / 0.55);
+  --tl-c23: rgb(27 27 27 / 0.16);
+  --tl-c24: rgb(27 27 27 / 0.6);
+  --tl-c25: #55585d;
+  --tl-c26: rgb(27 27 27 / 0.03);
+  --tl-ink-full: #1b1b1b;
+  --tl-ink-5: #a9acb1;
+  --tl-c27: rgb(27 27 27 / 0.53);
+  --tl-c28: rgb(27 27 27 / 0.287);
+  --tl-c29: #ffffff;
+  --tl-c30: rgb(27 27 27 / 0.06);
+  --tl-c31: rgb(27 27 27 / 0.48);
+  --tl-c32: #6f7277;
+  --tl-c33: rgb(27 27 27 / 0.196);
+  --tl-c34: #a9acb1;
+  --tl-card-up: #ffffff;
+  --tl-c35: rgb(27 27 27 / 0.2);
+  --tl-green-deep: #1f8f58;
+  --tl-c36: rgb(27 27 27 / 0.07);
+  --tl-c37: rgb(27 27 27 / 0.05);
+  --tl-c38: rgb(27 27 27 / 0.8);
+  --tl-dk: ;
+  --tl-lt: initial;
+}
+/* the designs are set in Stack Sans Text and Geist Mono; they load with this case study and are used nowhere else */
+.tl-art text { font-family: 'Stack Sans Text Variable', var(--font-text); font-weight: 400; }
+.tl-art text.m { font-family: 'Geist Mono Variable', ui-monospace, monospace; }
+.tl-art text.b { font-weight: 500; }
+.tl-art .tl-l { display: none; }
+:root[data-theme="light"] .tl-art .tl-d { display: none; }
+:root[data-theme="light"] .tl-art .tl-l { display: inline; }
+/* a drawing sits straight on the page, on a dotted drawing ground, so it never reads as one more dark app screen */
+.tl-tile { min-width: 0; padding: 16px; box-sizing: border-box; background: radial-gradient(circle at 1px 1px, rgb(var(--d-fg-c) / .14) 1px, transparent 1.5px) 0 0 / 18px 18px; }
+
+/* one section of the document: the title with its drawing right under it on the left, the text on the right,
+   then the screen it led to */
+.tl-section { display: flex; flex-direction: column; gap: 56px; scroll-margin-top: 96px; }
+/* a section below the fold is not laid out or painted until it is near the screen; the size is a stand-in until then */
+.tl-section, .tl-kit li { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+.tl-pair, .tl-pair.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; }
+.tl-pair .chapter-text { margin-top: 0; }
+.tl-lead { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.tl-row::before { display: none; }
+@media (max-width: 860px) {
+  .tl-section { gap: 40px; }
+  .tl-pair, .tl-pair.flip { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* the five signals as a ruled table, in the voice of the rulebook */
+.tl-table { width: 100%; margin: 16px 0 0; border-collapse: collapse; text-align: left; font-size: .9375rem; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+.tl-table th, .tl-table td { padding: 12px 16px 12px 0; vertical-align: top; border-top: 1px dashed var(--d-edge); }
+.tl-table thead th { border-top: 0; font: 400 .875rem/1.4 var(--f-px); text-transform: lowercase; color: var(--muted); }
+.tl-table tbody th { font-weight: 400; color: var(--fg); white-space: nowrap; }
+.tl-table td:last-child, .tl-table th:last-child { padding-right: 0; }
+.tl-table + p { margin-top: 24px; }
+
+/* sources: plain list, links underlined */
+.tl-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 52ch; font-size: 1.0625rem; line-height: 1.65; letter-spacing: 0; color: var(--muted); }
+.tl-sources a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tl-sources a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .tl-sources a:hover { text-decoration-thickness: 2px; } }
+
+/* the components: one list of the Figma component sets, under a heading like the site's other sections */
+.tl-kit { min-width: 0; }
+.tl-kit ul { list-style: none; margin: 0; padding: 28px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.tl-kit li { min-width: 0; }
+.tl-kit li p { margin: 0 0 10px; font: 400 .9375rem/1 var(--f-px); text-transform: lowercase; color: var(--muted); }
+/* a set is shown at its drawn size or the column's width, whichever is smaller; the wide ones scroll sideways */
+.tl-kit-board { overflow-x: auto; border: 1px solid var(--d-edge); background: #000; }
+.tl-kit-board:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.tl-kit-board img { display: block; max-width: none; width: auto; height: auto; }

@@ -106,8 +106,7 @@ h4 {
 /* display voice: headings and the few large lines that act like them */
 h1,
 h2,
-h3,
-.story-principles li {
+h3 {
   font-family: var(--font-text);
   font-weight: 500;
 }

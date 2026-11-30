@@ -16,7 +16,7 @@ const CAPS: Record<string, string> = {
 }
 
 /** A dark pixel window around a picture or a scene: three little squares and a lowercase title. */
-function Frame({ cap, children }: { cap: string; children: ReactNode }) {
+export function Frame({ cap, children }: { cap: string; children: ReactNode }) {
   return (
     <figure className="frame px-plate">
       <figcaption><i /><i /><i /><span>{cap}</span></figcaption>
@@ -46,7 +46,8 @@ const Scene = ({ scene }: { scene: string }) => <div className="scene-plate px-p
 export type Chapter = {
   id: string
   title: string
-  body: string[]
+  /** one paragraph each; a paragraph with emphasis in it is given as a fragment */
+  body: ReactNode[]
   decision?: string
   art?: ReactNode
   /** art runs the full width above the text instead of sitting beside it */
@@ -275,7 +276,7 @@ export function ChapterBlock({ c, level = 3 }: { c: Chapter; level?: 3 | 4 }) {
       <div className="chapter-copy">
         <H id={`${c.id}-h`}>{c.title}</H>
         <div className="chapter-text">
-          {c.body.map((t) => <p key={t}>{t}</p>)}
+          {c.body.map((t, i) => <p key={i}>{t}</p>)}
           {c.decision && <p className="chapter-decision">{c.decision}</p>}
           {c.law && <Law id={c.law} here={c.here} />}
         </div>

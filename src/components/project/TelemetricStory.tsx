@@ -1,253 +1,272 @@
-import { BossBot } from './crew/Bot'
-import { Defs } from './Diagrams'
-import { ChapterBlock, type Chapter } from './ScobinStory'
+import type { ReactNode } from 'react'
+import { pad2 } from '@/lib/utils'
+import { ChapterBlock, Frame, type Chapter } from './ScobinStory'
+import {
+  ArtBridge, ArtDigging, ArtEmptyCorner, ArtFixOnce, ArtFormOrConversation, ArtFourJobs, ArtFourStages, ArtIceberg,
+  ArtInsideWalls, ArtLoop, ArtStairsRamp, ArtStartingPoint, ArtTrustLayers, ArtWall,
+} from './TelemetricArt'
+// the fonts of the designs, for the illustrations only; the page text keeps the site's own
+import '@fontsource-variable/stack-sans-text'
+import '@fontsource-variable/geist-mono'
+import './telemetric.css'
 
-/** Files go through the agents into a map, which you access, search, explore and edit. */
-function Vault() {
-  const uses = ['Access', 'Search', 'Explore', 'See outputs']
+/** Every screen is a 1440 × 900 Figma frame exported at 2x. `cap` is the frame's name in the file. */
+const SCREENS = {
+  'privacy-proof': ['privacy, proof', 'Privacy proof page showing 0 outside AI calls in 30 days, outbound connections with outside AI switched off, hidden data types like card numbers, and retention periods.'],
+  'setup-hardware-scan': ['setup, hardware scan', 'Setup step 3 of 7, Scan hardware: 60 people at once, six checks from Processor to Network, a driver needing install, and Starter, Business and Advanced packs.'],
+  home: ['home', 'Home with a “What do you need to do?” box, three Finance preset cards led by Invoice to ERP, a Carry on list and a Waiting for you list.'],
+  'ask-answer': ['ask, answer', 'Ask thread on the Uline March invoice: five answer steps, one figure removed, an answer citing $351.80 of freight, two source PDFs and three follow-up actions.'],
+  'ask-how-answered': ['ask, how this was answered', 'The same Ask answer with a “How this was answered” side panel listing Planner, Researcher, Reader, Analyst, Writer and Checker with timings and a Save as preset button.'],
+  'learning-playbook': ['learning, playbook', 'Learning Playbook for Finance: pinned and recent notes such as “Anything over $10k goes to Lena”, with a “Picked up this week” panel offering Keep, Edit and Undo.'],
+} as const
+
+type Screen = keyof typeof SCREENS
+const src = (name: Screen) => `/projects/telemetric/${name}.webp`
+
+/** A product screen in its pixel window, the way the other case studies show a Figma frame. */
+const Shot = ({ name }: { name: Screen }) => (
+  <Frame cap={SCREENS[name][0]}>
+    <img src={src(name)} width={2880} height={1800} loading="lazy" decoding="async" alt={SCREENS[name][1]} />
+  </Frame>
+)
+
+/** One illustration on its drawing ground. */
+const Tile = ({ children }: { children: ReactNode }) => <div className="tl-tile">{children}</div>
+
+/** A drawing and the text it belongs to. `close` is the line the document ends the drawing with. */
+type Part = { art: ReactNode; text: ReactNode[]; close?: string }
+type Section = { id: string; title?: string; parts: Part[]; screen?: Screen }
+
+/**
+ * One section of the document. The left column carries the title with the drawing right under it, the right column
+ * the text that drawing belongs to; a section's further drawings follow the same way, and its screen closes it.
+ */
+function SectionBlock({ s }: { s: Section }) {
   return (
-    <svg viewBox="0 0 640 330" role="img" aria-label="Files go through the agents into a map of connected notes, which you can access, search, explore and see outputs from, and edit to send changes back">
-      <Defs id="arr-vault" />
-      {['PDF', 'notes', 'docs'].map((t, i) => (
-        <g key={t}>
-          <rect x="10" y={20 + i * 34} width="70" height="28" rx="3" className="d-box" />
-          <text x="45" y={39 + i * 34} textAnchor="middle" className="d-dim">{t}</text>
-        </g>
+    <section className="tl-section" id={s.id} aria-labelledby={s.title ? `${s.id}-h` : undefined} aria-label={s.title ? undefined : 'Introduction'}>
+      {s.parts.map((part, i) => (
+        <div className={`chapter tl-pair${i || !s.title ? ' tl-row' : ''}`} key={i}>
+          <div className="chapter-copy tl-lead">
+            {i === 0 && s.title && <h3 id={`${s.id}-h`}>{s.title}</h3>}
+            <Tile>{part.art}</Tile>
+          </div>
+          <div className="chapter-text">
+            {part.text.map((t, n) => <p key={n}>{t}</p>)}
+            {part.close && <p className="chapter-decision">{part.close}</p>}
+          </div>
+        </div>
       ))}
-      <path d="M90 66 H150" className="d-line" markerEnd="url(#arr-vault)" />
-      <rect x="160" y="30" width="150" height="72" rx="4" className="d-box" />
-      <text x="235" y="72" textAnchor="middle" className="d-label">Agents</text>
-      <path d="M320 66 H380" className="d-line" markerEnd="url(#arr-vault)" />
-      <rect x="390" y="20" width="240" height="92" rx="6" className="d-line" />
-      <rect x="404" y="52" width="100" height="46" rx="3" className="d-box" />
-      <text x="454" y="80" textAnchor="middle" className="d-dim">Markdown</text>
-      <rect x="516" y="52" width="100" height="46" rx="3" className="d-box" />
-      <text x="566" y="80" textAnchor="middle" className="d-dim">Map</text>
-      <text x="510" y="42" textAnchor="middle" className="d-small">the map</text>
-      <path d="M510 114 V150" className="d-line d-dash" markerEnd="url(#arr-vault)" />
-      {uses.map((t, i) => (
-        <g key={t}>
-          <rect x={10 + i * 158} y="160" width="140" height="56" rx="4" className="d-box" />
-          <text x={80 + i * 158} y="193" textAnchor="middle" className="d-label">{t}</text>
-        </g>
-      ))}
-      <path d="M80 226 V262 H235 V108" className="d-line d-dash" markerEnd="url(#arr-vault)" />
-      <text x="320" y="300" textAnchor="middle" className="d-label d-em">Search it. Edit it. Don’t re-ask it.</text>
-    </svg>
+      {s.screen && <Shot name={s.screen} />}
+    </section>
   )
 }
 
-/** An orchestrator splits a question into tasks; each agent owns one task, with its own model and connector. */
-function Crew() {
+/*
+ * The copy is the case study document, as written. Each section is one of its sections, and each drawing sits
+ * under the title, beside the paragraphs it illustrates; `close` is the line the document ends that drawing with.
+ */
+const intro: Section = {
+  id: 'tl-intro',
+  parts: [
+    { art: <ArtFourStages label="What Telemetric does, in four stages: ask anything, run presets, show its work, learn the company" />, text: ['The models themselves aren’t the hard part anymore. What I kept finding, as I read and sketched, were the moments where a person gets lost: the first screen, the empty box, the wait, the answer you can’t check, the tool that forgets what you told it yesterday. Each section below is one of those moments, and what I chose to design for it.', 'I design for three people throughout. Sam runs IT and is not an AI engineer. Lena leads Finance and wants her team’s processes done her team’s way. Omar could be anyone else in the building.'] },
+    { art: <ArtEmptyCorner label="Where Telemetric sits, private against easy: self-hosted kits and enterprise platforms keep data inside but need specialists, public chatbots are easy but data leaves, and Telemetric sits in the corner that is both" />, text: ['Today a company can have private AI or easy AI, rarely both. Self-hosted kits keep data in but need engineers; public chatbots are easy but send data out.'] },
+    { art: <ArtBridge label="The bridge: presets, steps, sources and notes span the gap between everyday work and private models, over an empty box, jargon and unchecked answers" />, text: ['The models themselves can run privately already. What’s missing is everything between them and an ordinary working day, and that gap is where most pilots fall. The rest of this case study is the bridge.'] },
+  ],
+}
+
+const sections: Section[] = [
+  {
+    id: 'tl-privacy',
+    title: 'Privacy should be something you can see.',
+    parts: [
+      { art: <ArtInsideWalls label="Your AI lives inside the house: documents, people and the server sit inside the company’s walls, and the line out to public AI is crossed out, with 0 calls out" />, text: ['People don’t skip the company’s tools because they don’t care about privacy. In one survey, 57% of employees at large US companies had put confidential data into public AI tools, and 68% did it from personal accounts. The public tool was simply easier, and privacy lived in a policy nobody reads.', <>So in Telemetric it lives on the screen. A small <em>On your servers</em> label sits in the corner of every page, and clicking it opens a plain answer: nothing left the building. It reassures without asking anyone to read anything.</>], close: 'The files, the people and the AI all sit inside the same walls. The only line to the outside is the one Telemetric never draws.' },
+    ],
+    screen: 'privacy-proof',
+  },
+  {
+    id: 'tl-setup',
+    title: 'Setup should feel like a conversation, not a form.',
+    parts: [
+      { art: <ArtFormOrConversation label="Setup as a form versus setup as a conversation: six empty technical fields such as model_id and quantization, beside three plain questions that arrive already answered" />, text: ['The tools that run AI privately today are built for technical people, and the enterprise platforms are sold as large projects. Sam, who runs IT for 200 people, sits between them. He can run a server, but every field asking him for a quantization level or a context length is something he has to go and look up.', 'So each step asks one plain question he can answer, and arrives with a sensible answer already filled in. Instead of a spec sheet, the hardware scan gives him a sentence about people, not parts. He reads it, agrees, and moves on.'] },
+      { art: <ArtStairsRamp label="Stairs for specialists, a ramp for everyone: six steps from Drivers to Access on one side, and a ramp of three plain questions on the other, both reaching working AI" />, text: [], close: 'The destination is the same. One way asks Sam to climb through drivers, models and serving. The other asks him three things he already knows.' },
+    ],
+    screen: 'setup-hardware-scan',
+  },
+  {
+    id: 'tl-start',
+    title: 'Nobody needs an empty box. They need a starting point.',
+    parts: [
+      { art: <ArtStartingPoint label="An empty box versus a starting point built from references: three files, Q3 ledger, INV-4471 and March note, dropped into one request as part of the sentence" />, text: ['I assumed people needed help writing prompts. A 2026 study of 5,000 knowledge workers said otherwise: the real barrier was not knowing what to use AI for in their own job. A quarter had no work use case at all.', <>An empty box asks people to bring the idea, and the idea is exactly what’s missing. So Home leads with the work a team already does, saved as presets like <em>Invoice to ERP entry</em>. And the box accepts more than words. Omar can drop a ledger, an invoice or last month’s report straight into his request, where it becomes part of the sentence. He points at what he means instead of describing it.</>] },
+      { art: <ArtWall label="Knowing what to ask is the wall: a wall between a person and the work itself, with a way under it that starts from what they already do" />, text: [], close: 'The wall isn’t skill. It’s knowing what to ask. Presets go underneath it, starting people from work they already recognise.' },
+    ],
+    screen: 'home',
+  },
+  {
+    id: 'tl-jobs',
+    title: 'Most questions are really several questions.',
+    parts: [
+      { art: <ArtIceberg label="Most of a question is under the surface: what Omar types is the tip, and the four jobs that happen are shown as steps below the waterline" />, text: [<><em>Why did supplier costs go up in Q3, and can you draft a note to the CFO?</em> sounds like one request. It’s four: find the invoices, read them, do the maths, write the note. When all of that happens out of sight, a wrong number has nowhere to be caught, and Omar has no way to know which part to doubt.</>] },
+      { art: <ArtFourJobs label="One sentence broken into the four jobs inside it: find the invoices, read them, do the maths, write the note, ending in one answer with its checks and sources" />, text: ['So the wait shows the parts. As Telemetric works, each job inside Omar’s sentence becomes a short line that ticks off in plain words. By the time the answer arrives, he already knows what it’s made of.'] },
+      { art: <ArtDigging label="From files to know-how: layers of files, facts, answers and how we work, searched on everyone’s behalf, with know-how brought to the surface" />, text: [], close: 'People ask from the outside, in plain words. Telemetric does the digging through files, facts and past answers, and brings back the part that matters: how this company actually works.' },
+    ],
+    screen: 'ask-answer',
+  },
+  {
+    id: 'tl-layers',
+    title: 'Show as much of the work as someone wants, and no more.',
+    parts: [
+      { art: <ArtTrustLayers label="Trust in layers: the answer first, then steps one click deeper, sources two clicks deeper and checks three clicks deeper" />, text: ['Surveys keep finding that people act on AI answers without checking them. In a business, that answer ends up in an invoice or an email under someone’s name. But showing everything at once doesn’t fix that. It just buries the answer people came for.', 'So the work comes in layers. The answer leads, in one sentence. One click shows the steps behind it, the next shows the sources with the exact line highlighted, and the last shows the checks it passed. Most people stop at the first layer. The ones who go deeper are usually the people the rest of the team trusts, and they’re the ones the tool needs to win over.'], close: 'The detail is always there, and never in the way.' },
+    ],
+    screen: 'ask-how-answered',
+  },
+  {
+    id: 'tl-once',
+    title: 'A correction should only be needed once.',
+    parts: [
+      { art: <ArtFixOnce label="A correction on Monday, remembered on Thursday: Lena’s fix is noted with Undo beside it, Thursday’s draft is already right, and the note lives in the playbook" />, text: ['MIT’s research on enterprise AI found that most pilots stall because the tools never learn how a company works. Every Monday, someone corrects the same thing again, and eventually they stop bothering.', <>So when Lena fixes a draft, a small line appears beneath it: <em>Noted: Finance wants anything over 5% explained first.</em> Undo sits right beside it. When Omar asks for a variance note on Thursday, the draft already does it, and nobody had to tell him. The notes collect in a playbook that reads like a notebook, not a settings page, where Lena can edit, pin or remove any of them. The hard part was tone: a note appears once, says little, and gets out of the way, so being remembered never feels like being watched.</>] },
+      { art: <ArtLoop label="Every answer makes the next one better: ask, answer, check and fix in a loop around the playbook" />, text: [], close: 'Nobody steps out of their work to teach it. Asking, checking and fixing are the teaching, and the playbook sits quietly in the middle.' },
+    ],
+    screen: 'learning-playbook',
+  },
+]
+
+const risks: Chapter = {
+  id: 'tl-risks',
+  title: 'Watch where it could go wrong',
+  body: [
+    'A few parts of this worry me more than others.',
+    'Showing the work could turn into clutter. Steps, sources, checks and notes are each small, but together they could crowd out the answer people came for. I’ve kept each one folded until it’s wanted, and I’m still finding where the line sits between reassuring and tiresome.',
+    'Remembering could feel like being watched. A note after every edit might read as surveillance rather than help. I want notes to feel like a colleague’s memory, which means appearing rarely, saying little, and always being easy to undo. It also asks Lena to read the playbook now and then, and I need to see whether she will.',
+    'And presets could narrow people instead of freeing them. If Home always shows the same five tasks, Omar may never discover the sixth. I want suggestions to come from what people actually ask, not only from what a lead set up on day one.',
+  ],
+  wide: true,
+}
+
+/** The sections of the Figma file's Components page, exported as SVG: file name, the section's name, and its size in px. */
+const KIT: [string, string, number, number][] = [
+  ['model-guide', 'Model guide', 1240, 682],
+  ['ask-box', 'Ask box', 1586, 694], ['ask-box-references', 'Ask box / References', 1482, 518], ['reference-chip', 'Reference chip', 626, 266],
+  ['preset-card', 'Preset card', 1266, 420], ['quick-question', 'Quick question', 640, 419], ['approval-card', 'Approval card', 640, 479],
+  ['answer-card', 'Answer card', 2602, 656], ['answer-step', 'Answer step', 610, 352], ['popovers-and-states', 'Popovers and states', 2153, 346],
+  ['noted-line', 'Noted line', 802, 430], ['playbook-note', 'Playbook note', 842, 596], ['privacy-label', 'Privacy label', 718, 511],
+  ['setup-question', 'Setup question', 1762, 391], ['task-row', 'Task row', 1170, 414], ['lesson-row', 'Lesson row', 1170, 390],
+  ['source-row', 'Source row', 1170, 422], ['server-row', 'Server row', 1170, 354], ['field-row', 'Field row', 650, 458],
+  ['connection-row', 'Connection row', 930, 302], ['data-rule-row', 'Data rule row', 930, 302], ['command-menu', 'Command menu', 720, 550],
+  ['panels-and-menus', 'Panels and menus', 2654, 602], ['linear-patterns', 'Linear patterns', 2693, 621], ['controls', 'Controls', 1663, 656],
+  ['primitives', 'Primitives', 1551, 232],
+]
+
+/** The components behind the screens, each set as drawn in the Figma file. The pictures load as they scroll into view. */
+function Kit() {
   return (
-    <svg viewBox="0 0 640 330" role="img" aria-label="An orchestrator splits a question into tasks and hands each to its own agent, every agent with its own model and its own connector">
-      <Defs id="arr-crew" />
-      <rect x="220" y="20" width="200" height="56" rx="4" className="d-box" />
-      <text x="320" y="54" textAnchor="middle" className="d-label">Orchestrator</text>
-      {[0, 1, 2].map((i) => (
-        <g key={i}>
-          <path d={`M320 78 V110 H${105 + i * 215} V138`} className="d-line" markerEnd="url(#arr-crew)" />
-          <rect x={10 + i * 215} y="144" width="190" height="130" rx="4" className="d-box" />
-          <text x={105 + i * 215} y="180" textAnchor="middle" className="d-label">Agent</text>
-          <text x={105 + i * 215} y="212" textAnchor="middle" className="d-dim">one task</text>
-          <text x={105 + i * 215} y="236" textAnchor="middle" className="d-dim">own model</text>
-          <text x={105 + i * 215} y="260" textAnchor="middle" className="d-dim">own connector (MCP)</text>
-        </g>
-      ))}
-      <text x="320" y="312" textAnchor="middle" className="d-small">you see what each one did</text>
-    </svg>
+    <section className="tl-kit" id="tl-components" aria-labelledby="tl-components-h">
+      <h3 className="in-action-title" id="tl-components-h">Components</h3>
+      <ul>
+        {KIT.map(([file, name, w, h]) => (
+          <li key={file}>
+            <p>{name}</p>
+            <div className="tl-kit-board" tabIndex={0} role="group" aria-label={`${name}, scrollable`}>
+              <img src={`/projects/telemetric/components/${file}.svg`} width={w} height={h} loading="lazy" decoding="async" draggable={false} alt={`${name} component, as drawn in the Figma file`} />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 
-/** Edit an output or an instruction; the agents run again from that point. */
-function Control() {
-  const states = [['Output', 'what an agent made'], ['You edit', 'output or instruction'], ['Agents re-run', 'from that point']]
-  return (
-    <svg viewBox="0 0 640 280" role="img" aria-label="An agent's output, which you edit, after which the agents run again from that point, including agents in any other domain the change touches">
-      <Defs id="arr-control" />
-      {states.map(([t, n], i) => (
-        <g key={t}>
-          <rect x={10 + i * 220} y="30" width="180" height="64" rx="4" className="d-box" />
-          <text x={100 + i * 220} y="70" textAnchor="middle" className="d-label">{t}</text>
-          <text x={100 + i * 220} y="124" textAnchor="middle" className="d-dim">{n}</text>
-        </g>
-      ))}
-      <path d="M194 62 H226" className="d-line" markerEnd="url(#arr-control)" />
-      <path d="M414 62 H446" className="d-line" markerEnd="url(#arr-control)" />
-      <path d="M540 150 Q320 215 100 150" className="d-line d-dash" markerEnd="url(#arr-control)" />
-      <text x="320" y="214" textAnchor="middle" className="d-small">other domains re-run too</text>
-      <text x="320" y="260" textAnchor="middle" className="d-label d-em">see it, change it, run again</text>
-    </svg>
-  )
-}
+/** Each gap, the one signal watched for it, and the result that would mean it works. */
+const signals = [
+  ['Ease', 'Would people choose it over a public tool for work?', '4 of 5 say yes'],
+  ['Setup', 'Time for an IT admin to reach a first answer, unaided', 'Under an hour'],
+  ['Use cases', 'New users finishing a real task in their first session', '4 of 5, in under 5 minutes'],
+  ['Trust', 'People opening a source before they export', '4 of 5'],
+  ['Learning', 'Edits needed per task, week 1 against week 8', 'At least 30% fewer'],
+]
 
-/** Onboarding, then the Atlas Migration demo workspace. */
-function Onboarding() {
-  return (
-    <svg viewBox="0 0 640 200" role="img" aria-label="Onboarding leads into the Atlas Migration demo workspace">
-      <Defs id="arr-onboard" />
-      <rect x="40" y="50" width="220" height="90" rx="4" className="d-box" />
-      <text x="150" y="102" textAnchor="middle" className="d-label">Onboarding</text>
-      <path d="M270 95 H370" className="d-line" markerEnd="url(#arr-onboard)" />
-      <rect x="380" y="50" width="220" height="90" rx="4" className="d-box" />
-      <text x="490" y="88" textAnchor="middle" className="d-label">Demo workspace</text>
-      <text x="490" y="116" textAnchor="middle" className="d-dim">Atlas Migration</text>
-    </svg>
-  )
-}
+const learned = [
+  ['Most AI problems are starting problems.', 'People rarely fail at the answer. They fail at knowing what to ask, so the design work happens before the first word is typed.'],
+  ['Pointing beats describing.', 'Letting people drop in the thing they mean did more than any amount of prompt guidance.'],
+  ['Show the work in layers.', 'Trust comes from being able to look, not from being made to look.'],
+  ['A tool that learns has to show what it learned.', 'If people can’t see and undo a change, they won’t let it happen.'],
+]
 
-/** Search, preview, then the note attached to the chat composer. */
-function Handoff() {
-  const panels = [['Find', 10], ['Understand', 225], ['Ask', 440]] as const
-  return (
-    <svg viewBox="0 0 640 290" role="img" aria-label="Find a note in search, read its context in a preview, then add it to chat as a chip and ask about these notes">
-      <Defs id="arr-handoff" />
-      {panels.map(([t, x]) => (
-        <g key={t}>
-          <rect x={x} y="30" width="190" height="190" rx="5" className="d-box" />
-          <text x={x + 95} y="258" textAnchor="middle" className="d-small">{t}</text>
-        </g>
-      ))}
-      <rect x="22" y="42" width="166" height="26" rx="13" className="d-line" />
-      {[0, 1, 2].map((i) => (
-        <rect key={i} x="22" y={84 + i * 40} width="166" height="30" rx="3" className={i === 1 ? 'd-line' : 'd-box'} fill={i === 1 ? 'currentColor' : undefined} fillOpacity={i === 1 ? 0.12 : undefined} />
-      ))}
-      <rect x="237" y="46" width="100" height="10" rx="2" fill="currentColor" opacity=".8" />
-      {[72, 90, 108].map((y) => <path key={y} d={`M237 ${y} H${y === 108 ? 340 : 395}`} className="d-line" opacity=".5" />)}
-      <text x="237" y="142" className="d-dim">related</text>
-      <rect x="237" y="152" width="70" height="22" rx="11" className="d-box" />
-      <rect x="315" y="152" width="70" height="22" rx="11" className="d-box" />
-      <rect x="237" y="184" width="108" height="26" rx="3" className="d-line" />
-      <text x="291" y="202" textAnchor="middle" className="d-dim">Add to chat</text>
-      <rect x="452" y="150" width="166" height="58" rx="5" className="d-line" />
-      <rect x="462" y="160" width="86" height="20" rx="10" className="d-box" />
-      <text x="505" y="174" textAnchor="middle" className="d-dim">note.md</text>
-      <text x="462" y="198" className="d-dim">Ask about these notes</text>
-      <path d="M204 125 H221" className="d-line" markerEnd="url(#arr-handoff)" />
-      <path d="M419 125 H436" className="d-line" markerEnd="url(#arr-handoff)" />
-    </svg>
-  )
-}
-
-const chapters: Chapter[] = [
-  {
-    id: 'tl-idea', law: 'curse',
-    here: 'The setup made sense to the person who built it. I looked at it as someone who hadn’t.',
-    title: 'A different way to work with AI',
-    body: [
-      'The idea began with a friend who was building a game with several AI models. Each model had its own job, but the whole setup lived in a terminal.',
-      'I was interested in what the system could do. As a designer, I became more interested in the person trying to use it.',
-      'Two engineers built the agent system. My job was to give that person a way in.',
-    ],
-    decision: 'How could someone who doesn’t live in a terminal see what several agents are doing, and feel comfortable letting them work?',
-    wide: true,
-  },
-  {
-    id: 'tl-problem', law: 'mental',
-    here: 'People already think of their notes as things that connect. A map shows that. A file tree only shows where things are stored.',
-    title: 'Files become a map',
-    body: [
-      'All the folder’s data becomes notes (.md files) that link to each other. Together they form a map you can scan at a glance, instead of a file tree.',
-      'The AI walks the same map when it searches, so you can follow the path it took.',
-    ],
-    decision: 'The interface needed to make the work understandable, and let people open, search and change it.',
-    art: <Vault />,
-    flip: true,
-  },
-  {
-    id: 'tl-crew', law: 'labor',
-    here: 'Each agent shows its task and its result as it works, so the wait reads as progress.',
-    title: 'One task for each agent',
-    body: [
-      'An orchestrator splits every question into tasks. Each agent owns one task, with its own model and its own connector (MCP).',
-      'I designed a panel that shows each agent working and what it produced. Nobody has to guess whether something is happening, or what the system is doing.',
-      'Specialized models handle the tasks they are good at, so a large model is not used for everything. Smaller, focused prompts use fewer tokens, and each output is refined by the agent that owns it. Telemetric works with cloud models and with local AI.',
-    ],
-    art: <Crew />,
-  },
-  {
-    id: 'tl-control', law: 'endowment',
-    here: 'Once someone has edited an output, the result is their work, not something handed to them.',
-    title: 'Change an output, and the work runs again',
-    body: [
-      'You can edit an output or change an instruction, and the agents run again from that point. If your change touches a different domain, the agents in that domain run again too.',
-      'You can hand work over without giving up control of it.',
-    ],
-    art: <Control />,
-    flip: true,
-  },
-  {
-    id: 'tl-onboarding', law: 'aha',
-    here: 'The first thing people meet is the product working on a real example, not a settings form.',
-    title: 'Let people see the value first',
-    body: [
-      'Telemetric starts with onboarding and then opens the Atlas Migration demo workspace. Someone can look around, follow the workflow, and make setup decisions when they are ready.',
-      'Nobody has to make unfamiliar choices up front. People see what is available as they explore, and more appears only when they need it.',
-    ],
-    art: <Onboarding />,
-  },
-  {
-    id: 'tl-search', law: 'spark',
-    here: 'One click turns a found note into a chip in the chat, so asking is the easy next step.',
-    title: 'Finding a note should lead somewhere',
-    body: [
-      'Search walks the map and returns result cards, so you search the map instead of asking a chat to remember it.',
-      'You can add a card to the chat as a removable chip, and the composer switches to “Ask about these notes”. There is no need to copy text, remember a filename, or start the search again.',
-    ],
-    decision: 'I wanted the experience to feel like one continuous task: find something, understand it, then ask about it only if you need to.',
-    art: <Handoff />,
-    flip: true,
-  },
-  {
-    id: 'tl-watch', law: 'reactance',
-    here: 'Telemetric asks before it acts on a change, so the decision stays with the person.',
-    title: 'The workspace tells you when it changes',
-    body: [
-      'When a file is updated or added, Telemetric is notified. It reports what changed, where, and why it matters, and asks for your input before acting on the change.',
-    ],
-    wide: true,
-  },
-  {
-    id: 'tl-open',
-    title: 'What exists today, and what is still open',
-    body: [
-      'Today there is onboarding, then the Atlas Migration demo workspace, with an Agents panel, a Search panel, and Add to chat from Search results. It works with cloud models and with local AI.',
-      'Still being worked out: which agents run again after an edit, so a cascade does not cost more than it saves; what happens if you edit an output while agents are still running; and who picks the model for each agent, you or the orchestrator. Left-nav Search and Mission control are not wired up yet.',
-    ],
-    wide: true,
-  },
-  {
-    id: 'tl-lesson',
-    title: 'Looking back',
-    body: [
-      'When we started, I was drawn to what a team of AI agents could accomplish. Working on the experience moved my attention to the small moments when a person needs reassurance, context, or a way to change course.',
-      'That became the most interesting part of the design. Telemetric is still evolving, but it has made one thing clear to me.',
-    ],
-    decision: 'The better AI gets at doing work for us, the more carefully we need to design how people stay involved.',
-    wide: true,
-  },
+const sources: { what: string; links: [string, string][] }[] = [
+  { what: 'TELUS Digital survey on confidential data in public AI tools', links: [['TechMonitor', 'https://www.techmonitor.ai/?p=414858']] },
+  { what: 'PagerDuty and Wakefield Research, 2026 Shadow AI Survey', links: [['PagerDuty', 'https://www.pagerduty.com/?p=100313']] },
+  { what: 'Employees relying on AI answers without checking', links: [['Fast Company', 'https://www.fastcompany.com/91325181/ai-work-survey-research']] },
+  { what: 'Self-hosted tool comparisons', links: [['WZ-IT', 'https://wz-it.com/en/blog/open-webui-vs-anythingllm-comparison/'], ['DEV Community', 'https://dev.to/jovan_chan_9500711396d4e6/anythingllm-vs-open-webui-vs-librechat-in-2026-which-self-hosted-ai-interface-should-you-use-24cl']] },
+  { what: 'Cohere North', links: [['TechCrunch', 'https://techcrunch.com/2025/08/06/coheres-new-ai-agent-platform-north-promises-to-keep-enterprise-data-secure/']] },
+  { what: 'AI use-case gap among 5,000 knowledge workers', links: [['Insurance Business', 'https://www.insurancebusinessmag.com/ca/news/technology/are-your-staff-any-good-at-ai-562776.aspx']] },
+  { what: 'MIT NANDA, The GenAI Divide 2025', links: [['Computing', 'https://www.computing.co.uk/news/2025/ai/mit-report-95pc-corporate-generative-ai-pilots-fail?itc=refresh']] },
 ]
 
 export function TelemetricStory() {
   return (
     <div className="story">
-      <p className="story-intro">Several AI agents are working through your files at once. What is each one doing? Can you change it? This is the workspace where you can watch, steer and edit.</p>
-      <ul className="story-principles" aria-label="My approach">
-        {[
-          'Turn files into a map you can scan at a glance.',
-          'Give every task its own agent and the right model.',
-          'Show each agent’s work, and let people change it.',
-          'Let people see the value before they set anything up.',
-          'Make finding a note lead straight to asking about it.',
-          'Tell people when the workspace changes, and ask first.',
-        ].map((x) => <li key={x}>{x}</li>)}
-      </ul>
-      {/* Telemetric isn't in beta yet: only the first chapter is public. Drop the slice when it ships. */}
-      {chapters.slice(0, 1).map((c) => <ChapterBlock key={c.id} c={c} />)}
-      <section className="story-soon" aria-label="Coming soon">
-        <BossBot className="story-soon-mark" width={160} />
-        <span className="story-soon-shadow" aria-hidden="true" />
-        <p><em>Telemetric</em> is coming soon to beta.</p>
+      <SectionBlock s={intro} />
+      {sections.map((x) => <SectionBlock key={x.id} s={x} />)}
+      <ChapterBlock c={risks} />
+
+      <section className="chapter wide" id="tl-test" aria-labelledby="tl-test-h">
+        <div className="chapter-copy">
+          <h3 id="tl-test-h">Find out if it works</h3>
+          <div className="chapter-text">
+            <p>I’m testing the working build in three rounds: IT admins setting up a test server, leads building and reviewing presets, and people from different teams doing real tasks. With groups of five, I’ll report what I see as counts, like <em>4 of 5</em>, rather than percentages that small numbers can’t support.</p>
+            <p>Each gap gets one signal I can watch:</p>
+            <table className="tl-table">
+              <thead>
+                <tr><th scope="col">Gap</th><th scope="col">What I’ll watch</th><th scope="col">What would tell me it works</th></tr>
+              </thead>
+              <tbody>
+                {signals.map(([gap, watch, works]) => (
+                  <tr key={gap}><th scope="row">{gap}</th><td>{watch}</td><td>{works}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p>The screens I prioritised follow the same order as this case study: the hardware scan and model packs for Sam, then Home, Ask and <em>How this was answered</em> for everyone, then running and reviewing a preset, and finally the Learning page where Lena can read, approve and undo what the agents picked up.</p>
+            <p className="chapter-decision">If it works, the measure won’t be how much the AI did. It will be whether Omar stopped opening the public tool, because the private one was simply the better place to work.</p>
+          </div>
+        </div>
+      </section>
+
+      <Kit />
+
+      <section className="approach" aria-labelledby="tl-learned-h">
+        <h3 className="in-action-title" id="tl-learned-h">What I learned</h3>
+        <div className="rulebook px-plate">
+          <span className="id-slot" aria-hidden="true" />
+          <ol>
+            {learned.map(([lesson, why], i) => (
+              <li key={lesson}>
+                <span className="rb-num" aria-hidden="true">{pad2(i + 1)}</span>
+                <div>
+                  <h4>{lesson}</h4>
+                  <p>{why}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="chapter wide" id="tl-sources" aria-labelledby="tl-sources-h">
+        <div className="chapter-copy">
+          <h3 id="tl-sources-h">Sources</h3>
+          <ul className="tl-sources">
+            {sources.map((s) => (
+              <li key={s.what}>
+                {s.what}:{' '}
+                {s.links.map(([name, href], i) => (
+                  <span key={href}>
+                    {i > 0 && ' · '}
+                    <a href={href} target="_blank" rel="noopener noreferrer">{name}<span className="sr-only"> (opens in a new tab)</span></a>
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </div>
   )

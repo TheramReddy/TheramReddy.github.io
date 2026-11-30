@@ -92,12 +92,11 @@ export const projects: Project[] = [
     year: '2026',
     role: 'Product Designer',
     client: 'Telemetric',
-    summary: 'Several AI agents are working on your files. Can you see what they’re doing? I’m designing the workspace that shows you. Coming soon to beta.',
+    summary: 'Private AI that anyone at work can actually use.',
     description:
-      'Ask most AI tools about a folder, and they read the whole pile of text again, every time. Then they answer, and you can’t see how. Telemetric turns the folder into a map of connected notes first, so both you and the AI can move through it. When you ask a question, several small agents each take one task, and you can watch what each one did. Two engineers built the multi-agent engine. I designed the product concept, the end-to-end experience and the interface.',
+      'One number from my research stayed with me. In a survey of large US companies, more than half of employees admitted to putting confidential work data into public AI tools, and most of them did it from personal accounts. I don’t read that as a story about careless people. I read it as a story about a tool that was easier than the rules. Telemetric is my attempt to design the other side of it: an AI suite that runs on a company’s own servers, and that is easier to use than the public tool people reach for when no one is looking.',
     tools: ['figma', 'aftereffects', 'rive', 'lottie', 'framer'],
     story: true,
-    soon: true,
   }
 ]
 

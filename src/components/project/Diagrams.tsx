@@ -5,15 +5,6 @@ import { PlayScene } from './PlayScene'
 import { Law } from '@/components/Law'
 import type { LawId } from '@/data/laws'
 
-/** Arrowhead marker for the Telemetric chapter drawings. */
-export const Defs = ({ id }: { id: string }) => (
-  <defs>
-    <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </marker>
-  </defs>
-)
-
 /**
  * Nine problems, each told the same way: the title is what was wrong, `before` is the moment staff met it, `fix` is
  * the one change I made and what it does, and `here` ties the piece of psychology to this screen.

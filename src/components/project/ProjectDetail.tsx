@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type RefObject } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowUpRight, CircleAlert, FileText, BookOpen, Gauge, Info, Route, type LucideIcon } from 'lucide-react'
 import { CONFETTI } from '@/components/layout/confetti'
@@ -11,9 +11,11 @@ import { MetricCards } from './MetricCards'
 import { Diagrams } from './Diagrams'
 import { JourneyMap } from './JourneyMap'
 import { PixelDesk } from './PixelDesk'
-import { Mission } from './crew/Mission'
 import { ScobinStory } from './ScobinStory'
-import { TelemetricStory } from './TelemetricStory'
+import { fresh } from '@/lib/fresh'
+
+// Telemetric's 14 drawings, its two fonts and its styles are a chunk of their own, fetched when that study is opened
+const TelemetricStory = lazy(fresh(() => import('./TelemetricStory').then((m) => ({ default: m.TelemetricStory }))))
 
 const projectTools: ToolId[] = ['figma', 'sketch', 'storybook', 'claude', 'rust', 'css', 'git', 'html']
 
@@ -188,7 +190,6 @@ export function ProjectDetail({ project, open }: { project?: Project; open: bool
         {p && (
           <div className="cols">
             <div className="info" id="cs-overview">
-              {p.slug === 'telemetric' && <Mission className="info-crew" />}
               {p.logo && <img className="proj-logo" src={p.logo} alt={p.client} />}
               <h2>{p.title}</h2>
               <p className="cs-lede">{p.summary}</p>
@@ -254,7 +255,7 @@ export function ProjectDetail({ project, open }: { project?: Project; open: bool
               )}
               {p.features && <Approach />}
               {p.features && <Gallery features={p.features} />}
-              {p.story && (p.slug === 'telemetric' ? <TelemetricStory /> : <ScobinStory />)}
+              {p.story && (p.slug === 'telemetric' ? <Suspense fallback={null}><TelemetricStory /></Suspense> : <ScobinStory />)}
               {!p.features && !p.story && (
                 <div className="coming-soon">
                   <PixelDesk />
