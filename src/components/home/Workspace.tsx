@@ -1,5 +1,5 @@
-import { type CSSProperties, type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, CalendarRange, ChartColumn, Check, ChevronRight, ChevronsUpDown, Code, Columns3, Copy, Ellipsis, ExternalLink, FlaskConical, Kanban, Keyboard, LayoutTemplate, ListFilter, LogOut, Maximize2, Microscope, PenTool, Plus, Rows3, Search, Send, SquarePen, Trash, User, Workflow, Wrench, X } from 'lucide-react'
+import { type FormEvent, type KeyboardEvent, type MouseEvent, type ReactNode, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowDown, ArrowUp, ChartColumn, Check, ChevronRight, ChevronsUpDown, Code, Columns3, Copy, Ellipsis, ExternalLink, FlaskConical, Kanban, Keyboard, LayoutTemplate, ListFilter, LogOut, Maximize2, Microscope, PenTool, Plus, Rows3, Search, Send, SquarePen, Trash, User, Workflow, Wrench, X } from 'lucide-react'
 import { Law } from '@/components/Law'
 import { WORK } from '@/data/cards'
 import type { LawId } from '@/data/laws'
@@ -7,7 +7,7 @@ import { site } from '@/data/site'
 import { TOOL_IDS, type ToolId, apps, tools } from '@/data/tools'
 import { fresh } from '@/lib/fresh'
 import { useModal } from '@/lib/use-modal'
-import { Close, NOW, PLACES, PlaceLogo, SPAN, ToolLogo, YEARS } from './parts'
+import { Close, PLACES, PlaceLogo, ToolLogo } from './parts'
 // the deliverables screen, its templates and its copilot, is a chunk of its own, fetched the first time it is opened
 // so is the toolkit: its code and its seventy logos wait until that screen is opened
 const Toolkit = lazy(fresh(() => import('./Toolkit').then((m) => ({ default: m.Toolkit }))))
@@ -198,11 +198,8 @@ function NewCard({ start, create, close }: { start: Partial<Draft>; create: (d: 
 function Results({ cards }: { cards: Card[] }) {
   const [hot, setHot] = useState<number | null>(null)
   const by = STAGES.map((_, s) => cards.filter((c) => c.stage === s).length)
-  const months = PLACES.slice(0, 3).map((p) => p.end - p.start)
-  const years = (months.reduce((a, n) => a + n, 0) / 12).toFixed(1)
   // the headline numbers: what they are, the number, its unit if any, and a line that says where it comes from
   const tiles: [string, string, string, string][] = [
-    ['Years in the field', years, 'yrs', 'Government and enterprise software'],
     ['People I researched with', '50', '+', 'Caseworkers and subject experts'],
     ['Portals shipped', '3', '', 'Residents, caseworkers and vendors'],
     ['Accessibility', 'AA', '', 'WCAG 2.1, checked in the build'],
@@ -212,13 +209,13 @@ function Results({ cards }: { cards: Card[] }) {
   return (
     <div className="lin-screen in">
       <dl className="in-tiles">{tiles.map(([label, value, unit, note]) => <div key={label}><dt>{label}</dt><dd>{value}{unit && <small>{unit}</small>}</dd><p>{note}</p></div>)}</dl>
-      {/* one column for each place: its name and dates, then each number with the share it changed by drawn under it */}
+      {/* one column for each place: its name, then each number with the share it changed by drawn under it */}
       <section className="in-card is-full">
         <header><h4>Measured results</h4><p>Percent change, from my resume</p></header>
         <div className="re-cols">
           {shops.map((p) => (
             <div key={PLACES[p].key} className="re-col">
-              <h5><PlaceLogo p={p} />{PLACES[p].name}<small>{PLACES[p].dates}</small></h5>
+              <h5><PlaceLogo p={p} />{PLACES[p].name}</h5>
               <ul>
                 {RESULTS.filter((r) => r.place === p).map((r) => {
                   const Way = r.v < 0 ? ArrowDown : ArrowUp
@@ -235,16 +232,7 @@ function Results({ cards }: { cards: Card[] }) {
           ))}
         </div>
       </section>
-      <section className="in-card is-wide">
-        <h4>Years in each role</h4>
-        <ul className="in-load">
-          {months.map((n, p) => {
-            const live = PLACES[p].end === NOW
-            return <li key={PLACES[p].key} data-live={live || undefined}><PlaceLogo p={p} /><span>{PLACES[p].name}<small>{PLACES[p].role}</small></span><span className="in-bar"><i style={{ width: `${(n / Math.max(...months)) * 100}%` }} /></span><b>{live && <em><i />now</em>}{(n / 12).toFixed(1)} yr</b></li>
-          })}
-        </ul>
-      </section>
-      <section className="in-card">
+      <section className="in-card is-full">
         <h4>Where my time goes</h4>
         <div className="in-stack" aria-hidden="true">
           {STAGES.map((st, s) => by[s] > 0 && <i key={st.name} style={{ flexGrow: by[s], background: st.hue }} data-dim={(hot != null && hot !== s) || undefined} onMouseEnter={() => setHot(s)} onMouseLeave={() => setHot(null)} />)}
@@ -257,48 +245,20 @@ function Results({ cards }: { cards: Card[] }) {
   )
 }
 
-/* ---------- timeline: each role as a bar across the years ---------- */
-
-function Timeline({ open }: { open: (p: number) => void }) {
-  const order = [2, 4, 1, 0, 3] // oldest first
-  return (
-    <div className="lin-screen rm is-years">
-      <div className="rm-row is-head"><span /><div className="rm-weeks">{YEARS.map((y) => <span key={y}>{y}</span>)}</div></div>
-      {order.map((p) => {
-        const place = PLACES[p]
-        return (
-          <div className="rm-row" key={place.key}>
-            <button type="button" className="rm-name" aria-label={`${place.name}. Show that work`} onClick={() => open(p)}>
-              <PlaceLogo p={p} /><span>{place.name}<small>{place.role}</small></span><em className="rm-when">{place.dates}</em>
-            </button>
-            <div className="rm-track">
-              <button type="button" className="rm-bar" aria-label={`${place.name}, ${place.dates}. Show that work`} style={{ left: `${(place.start / SPAN) * 100}%`, width: `${((place.end - place.start) / SPAN) * 100}%`, '--hue': place.hue, '--p': 1 } as CSSProperties} onClick={() => open(p)}>
-                <i /><span>{place.dates}</span>
-              </button>
-            </div>
-          </div>
-        )
-      })}
-      <i className="rm-today" style={{ '--at': (NOW - 0.5) / SPAN } as CSSProperties}><b>Now</b></i>
-    </div>
-  )
-}
-
 /* ---------- the workspace ---------- */
 
 // a number is one workplace
-type View = 'work' | 'results' | 'timeline' | 'toolkit' | 'make' | number
+type View = 'work' | 'results' | 'toolkit' | 'make' | number
 const SCREENS = [
   { id: 'work', name: 'How I work', Icon: Kanban },
   { id: 'results', name: 'Results', Icon: ChartColumn },
-  { id: 'timeline', name: 'Timeline', Icon: CalendarRange },
   { id: 'toolkit', name: 'Toolkit', Icon: Wrench },
   { id: 'make', name: 'Deliverables', Icon: LayoutTemplate },
 ] as const
 const SHORTCUTS: [string[], string][] = [[['C'], 'Add a card'], [['Ctrl', 'K'], 'Search and commands'], [['/'], 'Find a tool, in the toolkit'], [['?'], 'This list'], [['Esc'], 'Close whatever is open'], [['Right-click'], 'Card menu'], [['↑', '↓', 'Enter'], 'Move through the command menu']]
 type Toast = { text: string; action?: string; run?: () => void }
 
-/** My work laid out as a small working app: the board is how I work; the other screens are results, timeline, toolkit and deliverables. `onSignOut` goes back to the door. */
+/** My work laid out as a small working app: the board is how I work; the other screens are results, toolkit and deliverables. `onSignOut` goes back to the door. */
 export default function Workspace({ onSignOut }: { onSignOut?: () => void }) {
   const shell = useRef<HTMLDivElement>(null)
   const [cards, setCards] = useState(SEED)
@@ -441,7 +401,7 @@ export default function Workspace({ onSignOut }: { onSignOut?: () => void }) {
 
       <section className="lin-main">
         <header className="lin-bar">
-          {typeof view === 'number' ? <h3><PlaceLogo p={view} />{PLACES[view].name}<small>{PLACES[view].role}, {PLACES[view].dates}</small></h3>
+          {typeof view === 'number' ? <h3><PlaceLogo p={view} />{PLACES[view].name}<small>{PLACES[view].role}</small></h3>
             : <h3>{SCREENS.find((sc) => sc.id === view)!.name}</h3>}
           {listing && (
             <>
@@ -466,7 +426,7 @@ export default function Workspace({ onSignOut }: { onSignOut?: () => void }) {
           )}
         </header>
 
-        {view === 'results' ? <Results cards={cards} /> : view === 'timeline' ? <Timeline open={go} /> : view === 'toolkit' ? <Suspense fallback={<div className="lin-screen" />}><Toolkit key={tkKey} at={tool} pick={setTool} open={go} /></Suspense> : view === 'make' ? <Suspense fallback={<div className="lin-screen" />}><Studio /></Suspense> : board ? (
+        {view === 'results' ? <Results cards={cards} /> : view === 'toolkit' ? <Suspense fallback={<div className="lin-screen" />}><Toolkit key={tkKey} at={tool} pick={setTool} open={go} /></Suspense> : view === 'make' ? <Suspense fallback={<div className="lin-screen" />}><Studio /></Suspense> : board ? (
           <div className="lin-board">
             {STAGES.map((stage, s) => {
               const mine = shown.filter((c) => c.stage === s)

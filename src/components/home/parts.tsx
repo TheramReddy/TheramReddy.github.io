@@ -6,17 +6,12 @@ import { jobs } from '@/data/work'
 /* The pieces the work app and its toolkit both use: where I have worked, what I am good at, the logos, and the cross that closes things. */
 
 const telemetric = projects.find((p) => p.slug === 'telemetric')!
-// months are counted from January 2021; `end` is the month after the last one. The present is read from the clock, held within
-// the years the timeline draws
-const month = (year: number, m: number) => (year - 2021) * 12 + m - 1
-const today = new Date()
-export const NOW = Math.min(month(today.getFullYear(), today.getMonth() + 1) + 1, month(2027, 1))
 export const PLACES = [
-  { key: 'GA', name: 'Georgia DHS', hue: '#4ea7fc', dates: 'Feb 2025 to now', start: month(2025, 2), end: NOW, ...jobs[0] },
-  { key: 'SCO', name: 'Scobin', hue: '#e879c7', dates: 'Jan 2024 to Feb 2025', start: month(2024, 1), end: month(2025, 2), ...jobs[1] },
-  { key: 'WIP', name: 'Wipro', hue: '#4cb782', dates: 'Apr 2021 to Dec 2022', start: month(2021, 4), end: month(2022, 12), ...jobs[2] },
-  { key: 'TEL', name: 'Telemetric', hue: '#f2994a', role: telemetric.role, dates: '2026, co-founder', start: month(2026, 1), end: NOW, product: 'A workspace where your files become a map, and AI agents work on it with you', highlights: ['Designed the product concept, the end-to-end experience and the interface, alongside the two engineers who built the agent engine', 'Turned a folder into a map of connected notes that both you and the AI can move through', 'Designed a panel that shows several small agents each taking one task, and what each one did'], tools: (telemetric.tools ?? []) as ToolId[] },
-  { key: 'UMBC', name: 'UMBC', hue: '#febb00', role: 'Graduate Student', dates: '2023', start: month(2023, 1), end: month(2023, 12), product: 'Master of Science, Information Systems', highlights: ['Master of Science in Information Systems', 'Coursework in UX research methods, information architecture and usability', 'Interaction design and human-computer interaction'], tools: [] as ToolId[] },
+  { key: 'GA', name: 'Georgia DHS', hue: '#4ea7fc', ...jobs[0] },
+  { key: 'SCO', name: 'Scobin', hue: '#e879c7', ...jobs[1] },
+  { key: 'WIP', name: 'Wipro', hue: '#4cb782', ...jobs[2] },
+  { key: 'TEL', name: 'Telemetric', hue: '#f2994a', role: telemetric.role, product: 'A workspace where your files become a map, and AI agents work on it with you', highlights: ['Designed the product concept, the end-to-end experience and the interface, alongside the two engineers who built the agent engine', 'Turned a folder into a map of connected notes that both you and the AI can move through', 'Designed a panel that shows several small agents each taking one task, and what each one did'], tools: (telemetric.tools ?? []) as ToolId[] },
+  { key: 'UMBC', name: 'UMBC', hue: '#febb00', role: 'Graduate Student', product: 'Master of Science, Information Systems', highlights: ['Master of Science in Information Systems', 'Coursework in UX research methods, information architecture and usability', 'Interaction design and human-computer interaction'], tools: [] as ToolId[] },
 ]
 
 // each area borrows the icon and colour of the matching stage on the board
@@ -60,6 +55,3 @@ export function ToolLogo({ id }: { id: ToolId }) {
 export function Close({ label = 'Close', onClick, tip, small, autoFocus }: { label?: string; onClick: () => void; tip?: string; small?: boolean; autoFocus?: boolean }) {
   return <button type="button" className="lin-icon" aria-label={label} data-tip={tip} data-tip-end={tip ? '' : undefined} autoFocus={autoFocus} onClick={(e) => { e.stopPropagation(); onClick() }}><X size={small ? 13 : 15} /></button>
 }
-
-export const YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
-export const SPAN = YEARS.length * 12

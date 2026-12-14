@@ -2,7 +2,7 @@ import { type KeyboardEvent, type PointerEvent as ReactPointerEvent, useRef, use
 import { ArrowUpRight, Search } from 'lucide-react'
 import { TOOL_IDS, TOOL_KINDS, type ToolId, toolKind, tools } from '@/data/tools'
 import { keySound } from '@/lib/sfx'
-import { Close, EXPERTISE, PLACES, PlaceLogo, SPAN, ToolLogo, YEARS } from './parts'
+import { Close, EXPERTISE, PLACES, PlaceLogo, ToolLogo } from './parts'
 
 /* ---------- toolkit: every tool as a tile. Search, or press a tile to see where I used it ---------- */
 
@@ -53,12 +53,6 @@ export function Toolkit({ at, pick, open }: { at: ToolId; pick: (id: ToolId) => 
   }
 
   const mine = usedAt(at)
-  const covered = new Set(mine.flatMap((p) => Array.from({ length: PLACES[p].end - PLACES[p].start }, (_, m) => PLACES[p].start + m)))
-  const stats: [string, string][] = [
-    ['Roles', String(mine.length)],
-    ['Since', String(2021 + Math.floor(Math.min(...mine.map((p) => PLACES[p].start)) / 12))],
-    ['Years', (covered.size / 12).toFixed(1)],
-  ]
 
   return (
     <div className="lin-screen tk" data-tab={tab} onKeyDown={keys}>
@@ -108,16 +102,11 @@ export function Toolkit({ at, pick, open }: { at: ToolId; pick: (id: ToolId) => 
             </div>
             {/* a tool that belongs to no one role shows only itself */}
             {mine.length > 0 ? <>
-            <dl className="tk-stats">{stats.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-            <div className="tk-span" aria-hidden="true">
-              <div>{mine.map((p) => <i key={p} style={{ marginLeft: `${(PLACES[p].start / SPAN) * 100}%`, width: `${((PLACES[p].end - PLACES[p].start) / SPAN) * 100}%`, background: PLACES[p].hue }} />)}</div>
-              <p>{YEARS.map((y) => <span key={y}>{y}</span>)}</p>
-            </div>
             <h5>Where I used it</h5>
             <div className="tk-at">
               {mine.map((p) => (
-                <button key={p} type="button" aria-label={`${PLACES[p].name}, ${PLACES[p].dates}. Show that work`} onClick={() => open(p)}>
-                  <PlaceLogo p={p} /><span>{PLACES[p].name}<small>{PLACES[p].dates}</small></span><ArrowUpRight size={14} aria-hidden="true" />
+                <button key={p} type="button" aria-label={`${PLACES[p].name}. Show that work`} onClick={() => open(p)}>
+                  <PlaceLogo p={p} /><span>{PLACES[p].name}<small>{PLACES[p].role}</small></span><ArrowUpRight size={14} aria-hidden="true" />
                 </button>
               ))}
             </div>
